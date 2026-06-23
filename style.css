@@ -1,0 +1,79 @@
+*{
+    margin: 0;
+    padding:0;    
+}
+
+body{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.containerner{
+    display:inline-flex;
+}
+
+p{
+    font-size: 800%;
+}
+
+.name{
+    margin: 10%;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    animation: slide-right 2s forwards;
+}
+
+.container{
+    display: flex;
+    border-color: black;
+    width: 480px;
+    animation:slide-right 2s forwards;
+}
+@keyframes slide-right {
+    from{
+        opacity: 0%;
+    }
+    to{
+        opacity: 100%;
+    }
+}
+
+.pixel,
+.pixel-hair,
+.pixel-eye,
+.pixel-pupil,
+.pixel-nose,
+.pixel-mouth,
+.pixel-beard
+{
+    background-color: rgb(254, 226, 173);
+    height: 60px;
+    width: 60px;
+}
+
+.pixel-hair{
+    background-color: rgb(75, 49, 2);
+}
+
+.pixel-eye{
+    background-color: rgb(255, 255, 255);
+}
+
+.pixel-pupil{
+    background-color: rgb(9, 172, 226);
+}
+
+.pixel-nose{
+    background-color: rgb(162, 111, 0);
+}
+.pixel-beard{
+    background-color: rgb(59, 39, 2);
+}
+
+.pixel-mouth{
+    background-color: rgb(255, 205, 112);
+}
+
