@@ -1,17 +1,26 @@
 *{
     margin: 0;
-    padding:0;    
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --pixel-size: 60px;
 }
 
 body{
-    display:flex;
+    display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 20px;
 }
 
 .containerner{
-    display:inline-flex;
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
 }
 
 p{
@@ -19,26 +28,17 @@ p{
 }
 
 .name{
-    margin: 10%;
-    display:flex;
+    display: flex;
     align-items: center;
     justify-content: center;
+    margin: 10%;
     animation: slide-right 2s forwards;
 }
 
 .container{
     display: flex;
-    border-color: black;
-    width: 480px;
-    animation:slide-right 2s forwards;
-}
-@keyframes slide-right {
-    from{
-        opacity: 0%;
-    }
-    to{
-        opacity: 100%;
-    }
+    width: calc(var(--pixel-size) * 8);
+    animation: slide-right 2s forwards;
 }
 
 .pixel,
@@ -47,11 +47,10 @@ p{
 .pixel-pupil,
 .pixel-nose,
 .pixel-mouth,
-.pixel-beard
-{
+.pixel-beard{
+    width: var(--pixel-size);
+    height: var(--pixel-size);
     background-color: rgb(254, 226, 173);
-    height: 60px;
-    width: 60px;
 }
 
 .pixel-hair{
@@ -69,11 +68,59 @@ p{
 .pixel-nose{
     background-color: rgb(162, 111, 0);
 }
-.pixel-beard{
-    background-color: rgb(59, 39, 2);
-}
 
 .pixel-mouth{
     background-color: rgb(255, 205, 112);
 }
 
+.pixel-beard{
+    background-color: rgb(59, 39, 2);
+}
+
+@keyframes slide-right{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px){
+    :root{
+        --pixel-size: 40px;
+    }
+
+    .containerner{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .name{
+        margin: 20px 0;
+    }
+
+    p{
+        font-size: 400%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px){
+    :root{
+        --pixel-size: 28px;
+    }
+
+    p{
+        font-size: 250%;
+    }
+
+    .containerner{
+        gap: 15px;
+    }
+
+    .name{
+        margin: 10px 0;
+    }
+}
